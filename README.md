@@ -4,6 +4,8 @@
 
 netlify serverless function that turns a url into a branded SVG QR code. each dark module is a colored circle sampled from the refhub.io logo — or any custom image you pass. uses H-level error correction so up to 25% of data modules can be skipped as negative space without breaking scannability.
 
+Release baseline: `1.0.0`. See `CHANGELOG.md` for release notes.
+
 [![netlify](https://img.shields.io/badge/netlify-functions-00C7B7)](https://docs.netlify.com/functions/overview/)
 [![node](https://img.shields.io/badge/node-%3E%3D18-339933)](https://nodejs.org/)
 

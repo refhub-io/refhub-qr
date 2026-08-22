@@ -61,6 +61,8 @@ Bump `package.json` for shipped runtime behavior changes:
 - Minor: new request options or output metadata.
 - Major: breaking API request/response behavior.
 
+Release tags should use the `vX.Y.Z` form and point at the merged main commit for the matching `package.json` version.
+
 ## Security and credentials
 
 Never commit API keys, bearer tokens, local env files, private user data, or user-specific credentials. Examples must use placeholders only.
