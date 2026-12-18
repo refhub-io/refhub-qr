@@ -107,4 +107,4 @@ function renderMosaicSvg({ matrix, pixelBuf, outputSize, freedom }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${parts.join('')}</svg>`;
 }
 
-module.exports = { renderMosaicSvg, isFinderPattern, isStructural };
+module.exports = { renderMosaicSvg, isFinderPattern, isStructural, luminance };
