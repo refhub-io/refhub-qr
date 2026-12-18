@@ -38,4 +38,4 @@ const BIBBI_PATH = BIBBI.flatMap((row, y) =>
 const LOGO_SIZE = 52;
 const DEFAULT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LOGO_SIZE} ${LOGO_SIZE}"><path fill="#402461" d="${BIBBI_PATH}"/></svg>`;
 
-module.exports = { DEFAULT_LOGO_SVG };
+module.exports = { DEFAULT_LOGO_SVG, BIBBI_PATH, LOGO_SIZE };

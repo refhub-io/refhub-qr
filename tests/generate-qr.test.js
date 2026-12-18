@@ -92,22 +92,24 @@ test('omitting theme keeps a transparent mosaic for existing clients', async () 
   expect(body).toContain('<circle');
 });
 
-test.each(['dark', 'light'])('%s keeps every QR bit, including structure and the quiet zone', async theme => {
+test.each([
+  ['dark', 0], ['light', 0], ['dark', 1], ['light', 1],
+])('%s preserves QR structure and the quiet zone at freedom %d', async (theme, freedom) => {
   const { generateModules } = require('../netlify/functions/lib/qr-matrix');
   const { Resvg } = require('@resvg/resvg-js');
   const url = 'https://refhub.io/public/transformers';
-  const { body, statusCode } = await generate({ url, theme, size: 340 });
+  const { body, statusCode } = await generate({ url, theme, freedom, size: 292 });
   expect(statusCode).toBe(200);
   expect(body).toContain(`data-qr-theme="${theme}"`);
   expect(body).toContain(theme === 'dark' ? '#1F1137' : '#402461');
-  expect(body).toContain(theme === 'dark' ? '#C08DC8' : '#CD9BCE');
+  expect(body).toContain(theme === 'dark' ? '#CD9BCE' : '#D9AFD7');
   expect(body).not.toContain('<text');
 
   // At four pixels per module, sample each cell near its center.
-  const qr = generateModules(url, 14);
-  expect(qr.size).toBe(73);
+  const qr = generateModules(url, 11);
+  expect(qr.size).toBe(61);
   const { pixels, width } = new Resvg(body).render();
-  expect(width).toBe(340);
+  expect(width).toBe(292);
   const mismatches = [];
   for (let y = -4; y < qr.size + 4; y++) {
     for (let x = -4; x < qr.size + 4; x++) {
@@ -115,23 +117,27 @@ test.each(['dark', 'light'])('%s keeps every QR bit, including structure and the
       const [r, g, b] = pixels.subarray(px * 4, px * 4 + 3);
       const dark = (0.299 * r + 0.587 * g + 0.114 * b) < 140;
       const data = x >= 0 && y >= 0 && x < qr.size && y < qr.size;
+      // At zero freedom every cell must survive. At maximum freedom only
+      // dark non-structural data cells may become negative space.
+      if (freedom && data && !qr.isReserved(y, x) && qr.get(y, x)) continue;
       if (dark !== (data && !!qr.get(y, x))) mismatches.push([x, y]);
     }
   }
   expect(mismatches).toEqual([]);
 });
 
-test('themed freedom never alters reserved patterns', async () => {
-  const [whole, sparse] = await Promise.all([0, 1].map(freedom => generate({ theme: 'dark', freedom })));
-  const pattern = /<path [^>]+>/;
-  expect(sparse.body.match(pattern)[0]).toBe(whole.body.match(pattern)[0]);
-  expect(sparse.body.length).toBeLessThan(whole.body.length);
+test('Bibbi has one continuous silhouette and no filler dots in light cells', async () => {
+  const { body } = await generate({ theme: 'dark' });
+  expect(body.match(/<path fill="#CD9BCE"/g)).toHaveLength(1);
+  expect(body).not.toMatch(/<rect [^>]+fill="#CD9BCE"/);
+  const sparse = await generate({ theme: 'dark', freedom: 1 });
+  expect(sparse.body.length).toBeLessThan(body.length);
 });
 
 test('an uploaded image replaces Bibbi even on a themed background', async () => {
   const Jimp = require('jimp');
   const image = await new Jimp(8, 8, 0x28501eff).getBase64Async(Jimp.MIME_PNG);
   const { body } = await generate({ theme: 'dark', image });
-  expect(body).not.toContain('#C08DC8');
+  expect(body).not.toContain('#CD9BCE');
   expect(body).toContain('fill="rgb(40,80,30)"');
 });

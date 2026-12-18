@@ -12,7 +12,7 @@ to 1.0.0 was not tracked in this file.
 - Optional `theme` values `dark` and `light` produce self-contained SVGs for vault sharing and downloads. Omitting the field preserves transparent output.
 
 ### Changed
-- Replaced the sparkle mosaic with Bibbi from refhub-ascii. Themed codes use a finer grid, rounded dots, square finder patterns and a light scan area in both modes.
+- Replaced the sparkle mosaic with Bibbi from refhub-ascii. Themed codes use a 61-module minimum grid, a continuous silhouette, rounded dots, square corner markers and a light scan area in both modes.
 
 ## [1.0.0] - 2026-08-22
 

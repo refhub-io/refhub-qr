@@ -61,7 +61,7 @@ pass the active frontend theme when opening the share dialog. the response inclu
 - `light` pairs deep refhub purple and violet dots with a blush frame.
 - omitting `theme` keeps the transparent output for clients that provide their own dark background.
 
-both themes keep dark dots on a light scan field and a clear four-module margin. the [terminal logo](https://github.com/refhub-io/refhub-ascii) supplies the silhouette, rendered without fonts. branded codes start at qr version 14 (73 × 73 modules). changes in dot weight and color draw bibbi without covering the data. a custom image replaces bibbi and uses the smallest grid that fits the url.
+both themes keep dark dots on a light scan field and a clear four-module margin. the [terminal logo](https://github.com/refhub-io/refhub-ascii) supplies the silhouette, rendered without fonts. branded codes start at qr version 11 (61 × 61 modules). a single orchid silhouette sits behind the dots. the three corner markers stay square, and smaller alignment patterns use full-size dots. a custom image replaces bibbi and uses the smallest grid that fits the url.
 
 ### freedom
 

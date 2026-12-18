@@ -66,9 +66,9 @@ exports.handler = async (event) => {
   const freedom = clamp(typeof rawFreedom === 'number' ? rawFreedom : 0, 0, 1);
   const outputSize = clamp(typeof rawSize === 'number' ? rawSize : 512, 256, 2048);
 
-  // Version 14 gives Bibbi a 73-module grid even for short vault links.
+  // Version 11 gives Bibbi a 61-module grid even for short vault links.
   let matrix;
-  try { matrix = theme ? generateModules(url, image ? 1 : 14) : generateMatrix(url); }
+  try { matrix = theme ? generateModules(url, image ? 1 : 11) : generateMatrix(url); }
   catch { return err400('url is too long to encode as a QR code'); }
 
   const N = theme ? matrix.size : matrix.length;
