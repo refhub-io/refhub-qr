@@ -4,7 +4,7 @@
 
 netlify serverless function that turns a url into a branded SVG QR code. the dots form bibbi, the refhub.io octopus, or an image you supply. uses H-level error correction. keep `freedom` at zero for sharing.
 
-see [release notes](CHANGELOG.md) for version 1.1.0.
+current version: `3.0.0`. see the [release notes](CHANGELOG.md).
 
 [![netlify](https://img.shields.io/badge/netlify-functions-00C7B7)](https://docs.netlify.com/functions/overview/)
 [![node](https://img.shields.io/badge/node-%3E%3D18-339933)](https://nodejs.org/)
