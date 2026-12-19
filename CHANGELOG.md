@@ -6,6 +6,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project uses [Semantic Versioning](https://semver.org/). History prior
 to 1.0.0 was not tracked in this file.
 
+## [3.0.0] - 2026-12-19
+
+### Changed
+- Version 3.0.0, to match refhub 3.0. The API and its output are the same as in 1.1.0.
+
 ## [1.1.0] - 2026-12-18
 
 ### Added

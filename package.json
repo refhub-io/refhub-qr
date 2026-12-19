@@ -1,8 +1,10 @@
 {
   "name": "mosaic-qr",
-  "version": "1.1.0",
+  "version": "3.0.0",
   "private": true,
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "jest"
   },
@@ -16,7 +18,9 @@
   },
   "jest": {
     "testEnvironment": "node",
-    "testMatch": ["**/tests/**/*.test.js"],
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
     "testTimeout": 20000
   }
 }
