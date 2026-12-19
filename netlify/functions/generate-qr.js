@@ -1,5 +1,6 @@
 'use strict';
-const { generateMatrix } = require('./lib/qr-matrix');
+const { renderBibbiSvg } = require('./lib/bibbi-svg');
+const { generateMatrix, generateModules } = require('./lib/qr-matrix');
 const { rasterizeSvg, decodeBase64Image } = require('./lib/image-buffer');
 const { renderMosaicSvg } = require('./lib/render-svg');
 const { DEFAULT_LOGO_SVG } = require('./lib/default-logo');
@@ -41,7 +42,7 @@ exports.handler = async (event) => {
   try { body = JSON.parse(event.body || '{}'); }
   catch { return err400('Request body must be valid JSON'); }
 
-  const { url, image, freedom: rawFreedom, size: rawSize } = body;
+  const { url, image, theme, freedom: rawFreedom, size: rawSize } = body;
 
   if (!url || typeof url !== 'string') return err400('url is required');
 
@@ -58,14 +59,19 @@ exports.handler = async (event) => {
     return err400('image must be a base64 string');
   }
 
+  if (theme !== undefined && theme !== 'dark' && theme !== 'light') {
+    return err400('theme must be dark or light');
+  }
+
   const freedom = clamp(typeof rawFreedom === 'number' ? rawFreedom : 0, 0, 1);
   const outputSize = clamp(typeof rawSize === 'number' ? rawSize : 512, 256, 2048);
 
+  // Version 11 gives Bibbi a 61-module grid even for short vault links.
   let matrix;
-  try { matrix = generateMatrix(url); }
+  try { matrix = theme ? generateModules(url, image ? 1 : 11) : generateMatrix(url); }
   catch { return err400('url is too long to encode as a QR code'); }
 
-  const N = matrix.length;
+  const N = theme ? matrix.size : matrix.length;
 
   let pixelBuf;
   try {
@@ -78,7 +84,9 @@ exports.handler = async (event) => {
 
   let svg;
   try {
-    svg = renderMosaicSvg({ matrix, pixelBuf, outputSize, freedom });
+    svg = theme
+      ? renderBibbiSvg({ modules: matrix, pixelBuf, outputSize, theme, freedom, branded: !image })
+      : renderMosaicSvg({ matrix, pixelBuf, outputSize, freedom });
   } catch {
     return { statusCode: 500, headers: { ...CORS, 'Content-Type': 'application/json' }, body: JSON.stringify({ error: 'Render failed' }) };
   }

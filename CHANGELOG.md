@@ -6,6 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 this project uses [Semantic Versioning](https://semver.org/). History prior
 to 1.0.0 was not tracked in this file.
 
+## [1.1.0] - 2026-12-18
+
+### Added
+- Optional `theme` values `dark` and `light` produce self-contained SVGs for vault sharing and downloads. Omitting the field preserves transparent output.
+
+### Changed
+- Replaced the sparkle mosaic with Bibbi from refhub-ascii. Themed codes use a 61-module minimum grid, a continuous silhouette, rounded dots, square corner markers and a light scan area in both modes.
+
 ## [1.0.0] - 2026-08-22
 
 ### Added

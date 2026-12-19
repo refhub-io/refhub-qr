@@ -40,7 +40,7 @@ test('decodeBase64Image accepts raw base64 without data: prefix', async () => {
 test('samplePixel composites transparent pixels over white', async () => {
   const { DEFAULT_LOGO_SVG } = require('../netlify/functions/lib/default-logo');
   const buf = await rasterizeSvg(DEFAULT_LOGO_SVG, 10);
-  // Top-left corner is outside the circular clip — should composite to near-white
+  // Top-left corner is outside Bibbi — should composite to near-white
   const px = samplePixel(buf, 0, 0);
   expect(px.r).toBeGreaterThan(200);
   expect(px.g).toBeGreaterThan(200);

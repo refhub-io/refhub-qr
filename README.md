@@ -2,14 +2,22 @@
 
 > // generate_qr • embed_logo • color_mosaic
 
-netlify serverless function that turns a url into a branded SVG QR code. each dark module is a colored circle sampled from the refhub.io logo — or any custom image you pass. uses H-level error correction so up to 25% of data modules can be skipped as negative space without breaking scannability.
+netlify serverless function that turns a url into a branded SVG QR code. the dots form bibbi, the refhub.io octopus, or an image you supply. uses H-level error correction. keep `freedom` at zero for sharing.
 
-Release baseline: `1.0.0`. See `CHANGELOG.md` for release notes.
+see [release notes](CHANGELOG.md) for version 1.1.0.
 
 [![netlify](https://img.shields.io/badge/netlify-functions-00C7B7)](https://docs.netlify.com/functions/overview/)
 [![node](https://img.shields.io/badge/node-%3E%3D18-339933)](https://nodejs.org/)
 
 ---
+
+## // bibbi
+
+both examples open [refhub.io](https://refhub.io).
+
+| dark | light |
+|---|---|
+| ![night purple bibbi qr code](docs/bibbi-dark.png) | ![violet bibbi qr code](docs/bibbi-light.png) |
 
 ## // api
 
@@ -21,6 +29,7 @@ Content-Type: application/json
 | field | type | required | default | notes |
 |---|---|---|---|---|
 | `url` | string | yes | — | must be `http` or `https` |
+| `theme` | string | no | transparent | `dark` or `light`. omit the field for a transparent mosaic |
 | `image` | string | no | — | base64-encoded PNG or JPG; overrides bundled logo |
 | `freedom` | number | no | `0` | 0–1; fraction of bright-area modules to skip as negative space; clamped silently |
 | `size` | number | no | `512` | output SVG pixel dimensions; clamped to [256, 2048] |
@@ -30,10 +39,10 @@ Content-Type: application/json
 **error:** `400 application/json` → `{ "error": "..." }`
 
 ```sh
-# basic
+# self-contained dark theme
 curl -X POST https://your-site.netlify.app/api/generate-qr \
   -H 'Content-Type: application/json' \
-  -d '{"url": "https://refhub.io"}' \
+  -d '{"url": "https://refhub.io", "theme": "dark"}' \
   -o qr.svg
 
 # with custom image
@@ -44,6 +53,16 @@ curl -X POST https://your-site.netlify.app/api/generate-qr \
   -o qr.svg
 ```
 
+### themes
+
+pass the active frontend theme when opening the share dialog. the response includes `data-qr-theme` on the svg root and its own background for display or download.
+
+- `dark` places night purple dots on cream inside a night purple frame.
+- `light` pairs deep refhub purple and violet dots with a blush frame.
+- omitting `theme` keeps the transparent output for clients that provide their own dark background.
+
+both themes keep dark dots on a light scan field and a clear four-module margin. the [terminal logo](https://github.com/refhub-io/refhub-ascii) supplies the silhouette, rendered without fonts. branded codes start at qr version 11 (61 × 61 modules). a single orchid silhouette sits behind the dots. the three corner markers stay square, and smaller alignment patterns use full-size dots. a custom image replaces bibbi and uses the smallest grid that fits the url.
+
 ### freedom
 
 controls how aggressively bright image pixels become negative space (absent modules). timing strips and format info are always protected regardless of this value.
@@ -53,7 +72,7 @@ controls how aggressively bright image pixels become negative space (absent modu
 | `0` | no negative space — every data module rendered (default, most reliable) |
 | `0.3` | ~10% of data modules skipped |
 | `0.7` | ~25% skipped (budget cap approached) |
-| `1.0` | 25% skipped (hard cap — stays within H-level 30% recovery budget) |
+| `1.0` | up to 25% skipped. test the result with a scanner |
 
 ---
 
@@ -63,7 +82,7 @@ controls how aggressively bright image pixels become negative space (absent modu
 runtime:      node.js 18+
 deploy:       netlify functions (esbuild bundler)
 qr:           qrcode — pure-js matrix generation
-rasterize:    @resvg/resvg-js — WASM SVG renderer (default logo)
+rasterize:    @resvg/resvg-js — SVG renderer (default logo)
 decode:       jimp 0.22 — pure-js PNG/JPG decoder (custom images)
 tests:        jest 29
 ```
@@ -92,7 +111,7 @@ run tests:
 
 ```sh
 npm test
-# 28 tests — matrix generation, image decoding, SVG rendering, HTTP handler
+# covers matrix generation, image decoding, SVG rendering, HTTP handler
 ```
 
 ---
@@ -132,10 +151,11 @@ refhub-qr/
 │   └── functions/
 │       ├── generate-qr.js       # HTTP handler — validation, routing, orchestration
 │       └── lib/
-│           ├── default-logo.js  # bundled refhub.io logo SVG (inlined)
+│           ├── bibbi-svg.js     # themed mosaic and square finder patterns
+│           ├── default-logo.js  # bibbi ascii logo and SVG silhouette
 │           ├── image-buffer.js  # SVG rasterization (resvg) + raster decode (jimp)
 │           ├── qr-matrix.js     # QR boolean matrix generation
-│           └── render-svg.js    # mosaic SVG renderer + structural module guard
+│           └── render-svg.js    # transparent mosaic for existing clients
 ├── tests/
 ├── netlify.toml
 └── package.json
