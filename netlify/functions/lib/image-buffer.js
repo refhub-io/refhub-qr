@@ -1,12 +1,12 @@
 'use strict';
 const { Resvg } = require('@resvg/resvg-js');
-const Jimp = require('jimp');
+const { Jimp, ResizeStrategy } = require('jimp');
 
 async function rasterizeSvg(svgString, N) {
   const resvg = new Resvg(svgString, { fitTo: { mode: 'width', value: N } });
   const pngBuf = resvg.render().asPng();
   const img = await Jimp.read(pngBuf);
-  img.resize(N, N, Jimp.RESIZE_BILINEAR);
+  img.resize({ w: N, h: N, mode: ResizeStrategy.BILINEAR });
   return { data: img.bitmap.data, width: img.bitmap.width, height: img.bitmap.height };
 }
 
@@ -14,7 +14,7 @@ async function decodeBase64Image(base64, N) {
   const raw = base64.replace(/^data:[^;]+;base64,/, '');
   const buf = Buffer.from(raw, 'base64');
   const img = await Jimp.read(buf);
-  img.resize(N, N, Jimp.RESIZE_BILINEAR);
+  img.resize({ w: N, h: N, mode: ResizeStrategy.BILINEAR });
   return { data: img.bitmap.data, width: img.bitmap.width, height: img.bitmap.height };
 }
 

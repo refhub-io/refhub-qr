@@ -8,6 +8,12 @@ to 1.0.0 was not tracked in this file.
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-28
+
+### Changed
+- **Dependencies:** `jimp` 0.22 → 2.4 (Dependabot #10). jimp 2 is imported as `{ Jimp, ResizeStrategy }` and `resize` takes an options object. QR codes come out byte-identical to 0.22, locally on 8 renders and on the deploy preview against the live service.
+- **`npm test` runs Jest with `--experimental-vm-modules`:** jimp 2's CommonJS build loads `file-type` with a dynamic `import()`, which Jest allows only with that flag. The deployed function doesn't need it.
+
 ## [3.0.1] - 2026-12-28
 
 ### Added

@@ -19,9 +19,9 @@ test('rasterizeSvg: red SVG gives high red channel', async () => {
 });
 
 test('decodeBase64Image returns buffer at requested grid size', async () => {
-  const Jimp = require('jimp');
-  const img = new Jimp(8, 8, 0x0000ffff); // blue, fully opaque
-  const base64 = await img.getBase64Async(Jimp.MIME_PNG);
+  const { Jimp } = require('jimp');
+  const img = new Jimp({ width: 8, height: 8, color: 0x0000ffff }); // blue, fully opaque
+  const base64 = await img.getBase64('image/png');
   const buf = await decodeBase64Image(base64, 4);
   expect(buf.width).toBe(4);
   expect(buf.height).toBe(4);
@@ -29,9 +29,9 @@ test('decodeBase64Image returns buffer at requested grid size', async () => {
 });
 
 test('decodeBase64Image accepts raw base64 without data: prefix', async () => {
-  const Jimp = require('jimp');
-  const img = new Jimp(4, 4, 0xff0000ff);
-  const dataUrl = await img.getBase64Async(Jimp.MIME_PNG);
+  const { Jimp } = require('jimp');
+  const img = new Jimp({ width: 4, height: 4, color: 0xff0000ff });
+  const dataUrl = await img.getBase64('image/png');
   const raw = dataUrl.replace(/^data:[^;]+;base64,/, '');
   const buf = await decodeBase64Image(raw, 4);
   expect(buf.width).toBe(4);

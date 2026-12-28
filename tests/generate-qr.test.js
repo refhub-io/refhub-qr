@@ -135,8 +135,8 @@ test('Bibbi has one continuous silhouette and no filler dots in light cells', as
 });
 
 test('an uploaded image replaces Bibbi even on a themed background', async () => {
-  const Jimp = require('jimp');
-  const image = await new Jimp(8, 8, 0x28501eff).getBase64Async(Jimp.MIME_PNG);
+  const { Jimp } = require('jimp');
+  const image = await new Jimp({ width: 8, height: 8, color: 0x28501eff }).getBase64('image/png');
   const { body } = await generate({ theme: 'dark', image });
   expect(body).not.toContain('#CD9BCE');
   expect(body).toContain('fill="rgb(40,80,30)"');
