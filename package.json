@@ -1,6 +1,6 @@
 {
   "name": "mosaic-qr",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "engines": {
     "node": ">=18"
@@ -14,7 +14,7 @@
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "jest": "^29.7.0"
+    "jest": "^30.5.2"
   },
   "jest": {
     "testEnvironment": "node",

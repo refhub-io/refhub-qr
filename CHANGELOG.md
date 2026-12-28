@@ -8,8 +8,13 @@ to 1.0.0 was not tracked in this file.
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-28
+
 ### Added
 - **Dependabot** (`.github/dependabot.yml`): npm updates once a month, minor and patch grouped into one PR, majors on their own. Security fixes open immediately once alerts are on in the repository settings.
+
+### Changed
+- **Dependencies:** `jest` 29 → 30 (Dependabot #9; tests only, not part of the function). All 45 tests pass unchanged.
 
 ## [3.0.0] - 2026-12-19
 
